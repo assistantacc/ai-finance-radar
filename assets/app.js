@@ -171,6 +171,7 @@
       cards.append(card);
       item.card = card;
       item.searchText = normalize([item.title,item.summary,item.text,...(item.paragraphs || []),item.source.title,item.source.site,
+        ...(item.additionalSources || []).flatMap(source => [source.title, source.site]),
         item.year,...item.organisation,...item.companies,...item.countries,...item.blocks,...item.applications,...item.actions].join(' '));
 
     });
@@ -229,7 +230,7 @@
       return;
     }
     document.title = `${item.title} — AI finance`;
-    article.append(text('p', `${item.organisation.join(', ')} · ${item.countries.join(', ')} · ${date(item.published)}`, 'eyebrow'));
+    article.append(text('p', `${item.organisation.join(', ')} · ${item.countries.join(', ')} · ${item.source.dateLabel || date(item.published)}`, 'eyebrow'));
     article.append(text('h1', item.title));
     const body = document.createElement('div');
     body.className = 'article-body';
@@ -272,13 +273,19 @@
     const panel = document.createElement('section');
     panel.className = 'source-panel';
     panel.append(text('h2','Первоисточник'));
-    panel.append(text('p', `${item.source.title} · ${item.source.site} · ${item.source.dateLabel || date(item.published)} · ${item.source.language}`));
-    const link = text('a','Читать оригинал');
-    link.className = 'button';
-    link.href = item.source.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    panel.append(link);
+    const sources = [item.source, ...(item.additionalSources || [])];
+    const links = document.createElement('div');
+    links.className = 'source-links';
+    for (const source of sources) {
+      panel.append(text('p', `${source.title} · ${source.site} · ${source.dateLabel || date(item.published)} · ${source.language}`));
+      const link = text('a','Читать оригинал');
+      link.className = 'button';
+      link.href = source.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      links.append(link);
+    }
+    panel.append(links);
     body.append(panel);
     article.append(body);
   }
