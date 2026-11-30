@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <title>AI finance</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/theme.js" defer></script>
+  <script src="assets/data.js" defer></script>
+  <script src="assets/cases.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">AI finance</a>
+    <button class="theme" type="button" aria-label="Переключить тему">◐ <span>Тема</span></button>
+  </header>
+  <main>
+    <section class="library wrap" id="cases" aria-label="Кейсы">
+      <div class="section-head">
+        <p class="eyebrow">Библиотека</p>
+        <div class="section-status">
+          <div class="filter-actions"><button id="filter-reset" type="reset" form="case-filters" class="filter-reset" hidden>Сбросить фильтры <span aria-hidden="true">×</span></button></div>
+          <span class="count" id="case-count" role="status" aria-live="polite">Кейсов: 00</span>
+        </div>
+      </div>
+      <form class="case-filters" id="case-filters" aria-label="Фильтры кейсов">
+        <div class="filters-layout">
+          <div class="filter-row">
+            <label class="case-filter" for="filter-organisation"><span>Фин.организации</span><select id="filter-organisation" data-case-filter="organisation"><option value="">Все</option></select></label>
+            <div class="case-filter country-filter"><span id="country-label">Страны</span><button class="country-trigger" id="country-trigger" type="button" aria-labelledby="country-label country-trigger" aria-haspopup="listbox" aria-controls="country-options" aria-expanded="false">Все</button><input id="filter-country" type="hidden" data-case-filter="countries" value=""><div class="country-panel" id="country-panel" hidden><label for="country-search">Поиск страны</label><input id="country-search" type="search" placeholder="Начните вводить название" autocomplete="off"><div class="country-options" id="country-options" role="listbox" aria-label="Страны"></div></div></div>
+            <label class="case-filter" for="filter-company"><span>Название организации</span><select id="filter-company" data-case-filter="companies"><option value="">Все</option></select></label>
+            <label class="case-filter" for="filter-block"><span>Блоки организации</span><select id="filter-block" data-case-filter="blocks" disabled><option value="">Все</option></select></label>
+            <label class="case-filter" for="filter-application"><span>Область применения</span><select id="filter-application" data-case-filter="applications"><option value="">Все</option></select></label>
+            <label class="case-filter" for="filter-action"><span>Что делает</span><select id="filter-action" data-case-filter="actions"><option value="">Все</option></select></label>
+            <label class="case-filter" for="filter-year"><span>Год кейса</span><select id="filter-year" data-case-filter="years"><option value="">Все</option></select></label>
+            <label class="case-filter" for="case-sort"><span>Давность</span><select id="case-sort"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option></select></label>
+          </div>
+          <div class="case-search">
+            <label for="case-search">Поиск</label>
+            <div class="search-controls"><input id="case-search" type="search" placeholder="Организация, продукт, функция и пр." autocomplete="off"><button class="search-submit" type="submit">Найти</button></div>
+          </div>
+        </div>
+      </form>
+      <div class="cards" id="case-cards"></div>
+      <div class="filter-empty" id="filter-empty" hidden><h3>Кейсы не найдены</h3><p>Измените поисковый запрос или параметры фильтров.</p><button class="button" type="reset" form="case-filters">Сбросить фильтры</button></div>
+    </section>
+  </main>
+</body>
+</html>
