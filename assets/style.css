@@ -76,3 +76,18 @@
 .country-option:disabled{color:var(--muted);opacity:.55;cursor:default}
 .country-option:disabled:hover{background:transparent}
 
+/* Case detail: preserve the full narrative and surface figures and tasks. */
+.article-body{max-width:760px}
+.case-copy p{margin:0 0 18px;font-size:17px;line-height:1.75}
+.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:34px 0 38px}
+.metric-card{min-height:160px;padding:22px;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;background:var(--surface);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.metric-value{font:400 clamp(29px,3.8vw,46px)/1.08 var(--serif);letter-spacing:-.04em;color:var(--ink)}
+.metric-label{color:var(--muted);font-size:14px;line-height:1.45}
+.metric-note,.metric-footnote{color:var(--muted);font-size:12px;line-height:1.45}
+.article-body .metric-footnote{margin:-24px 0 36px}
+.task-pills{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 34px;padding:0;list-style:none}
+.task-pills li{padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;line-height:1.4}
+@media(max-width:680px){.case-copy p{font-size:16px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric-card{min-height:130px;padding:17px}.metric-value{font-size:34px}}
+@media(max-width:440px){.metric-grid{grid-template-columns:1fr}}
+
+
