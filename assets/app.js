@@ -1,4 +1,3 @@
-
 (() => {
   const data = window.RADAR;
   if (!data) return;
@@ -171,7 +170,7 @@
       card.append(bottom);
       cards.append(card);
       item.card = card;
-      item.searchText = normalize([item.title,item.summary,item.text,item.source.title,item.source.site,
+      item.searchText = normalize([item.title,item.summary,item.text,...(item.paragraphs || []),item.source.title,item.source.site,
         item.year,...item.organisation,...item.companies,...item.countries,...item.blocks,...item.applications,...item.actions].join(' '));
 
     });
@@ -232,11 +231,35 @@
     document.title = `${item.title} — AI finance`;
     article.append(text('p', `${item.organisation.join(', ')} · ${item.countries.join(', ')} · ${date(item.published)}`, 'eyebrow'));
     article.append(text('h1', item.title));
-    article.append(text('p', item.summary, 'lead'));
     const body = document.createElement('div');
     body.className = 'article-body';
-    body.append(text('h2', 'Что происходит'));
-    body.append(text('p', item.text));
+    const paragraphs = item.paragraphs || (item.text ? [item.text] : []);
+    const narrative = document.createElement('div');
+    narrative.className = 'case-copy';
+    for (const paragraph of paragraphs) narrative.append(text('p', paragraph));
+    body.append(narrative);
+    if (item.metrics?.length) {
+      const metrics = document.createElement('section');
+      metrics.className = 'metric-grid';
+      metrics.setAttribute('aria-label', 'Показатели кейса');
+      for (const metric of item.metrics) {
+        const card = document.createElement('div');
+        card.className = 'metric-card';
+        card.append(text('strong', metric.value, 'metric-value'));
+        card.append(text('span', metric.label, 'metric-label'));
+        if (metric.note) card.append(text('span', metric.note, 'metric-note'));
+        metrics.append(card);
+      }
+      body.append(metrics);
+      if (item.metricNote) body.append(text('p', item.metricNote, 'metric-footnote'));
+    }
+    if (item.tasks?.length) {
+      body.append(text('h2', 'Решаемые задачи'));
+      const tasks = document.createElement('ul');
+      tasks.className = 'task-pills';
+      for (const task of item.tasks) tasks.append(text('li', task));
+      body.append(tasks);
+    }
     body.append(text('h2', 'Классификация'));
     for (const [name, values] of [
       ['Фин.организации',item.organisation],['Страны',item.countries],['Название организации',item.companies || []],['Блоки организации',item.blocks],
@@ -260,4 +283,6 @@
     article.append(body);
   }
 })();
+
+
 
