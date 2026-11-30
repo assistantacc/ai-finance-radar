@@ -1,3 +1,4 @@
+
 (() => {
   const data = window.RADAR;
   if (!data) return;
@@ -248,7 +249,7 @@
     const panel = document.createElement('section');
     panel.className = 'source-panel';
     panel.append(text('h2','Первоисточник'));
-    panel.append(text('p', `${item.source.title} · ${item.source.site} · ${date(item.published)} · ${item.source.language}`));
+    panel.append(text('p', `${item.source.title} · ${item.source.site} · ${item.source.dateLabel || date(item.published)} · ${item.source.language}`));
     const link = text('a','Читать оригинал');
     link.className = 'button';
     link.href = item.source.url;
@@ -259,3 +260,4 @@
     article.append(body);
   }
 })();
+
