@@ -713,8 +713,8 @@ window.RADAR.cases = [
     blocks:['операционный блок','комплаенс','технологии'], applications:['бэк-офис и документооборот','регуляторная отчётность','управление данными'], actions:['распознаёт данные','извлекает данные','выявляет информацию','проверяет данные','преобразует данные'],
     source:{url:'https://aws.amazon.com/blogs/machine-learning/huntington-bank-redacting-sensitive-data-from-400m-documents-with-aws/',site:'aws.amazon.com',title:'Huntington Bank: Redacting Sensitive Data from 400M+ Documents with AWS',language:'Английский'},
     style:'clay', tag:'Документы и данные'
-  }
-,
+  },
+  {
     slug:'citizens-product-recommendations-contact-center', title:'Подбор банковских продуктов и консультирование сотрудников контактного центра',
     summary:'Citizens Bank внедрил генеративный ИИ для консультирования сотрудников по банковским продуктам',
     paragraphs:[
