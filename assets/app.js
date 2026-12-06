@@ -298,6 +298,7 @@
       query = '';
       setTimeout(() => {
         byId('filter-country').value = '';
+          byId('filter-company').value = '';
         syncBlocks();
         syncCountry();
         syncCompanies();
