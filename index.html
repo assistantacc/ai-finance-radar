@@ -10,7 +10,7 @@
   <script src="assets/theme.js" defer></script>
   <script src="assets/data.js" defer></script>
   <script src="assets/cases.js?v=3d2c07f6" defer></script>
-  <script src="assets/app.js" defer></script>
+  <script src="assets/app.js?v=org-search-20261206" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -31,7 +31,7 @@
           <div class="filter-row">
             <label class="case-filter" for="filter-organisation"><span>Фин.организации</span><select id="filter-organisation" data-case-filter="organisation"><option value="">Все</option></select></label>
             <div class="case-filter country-filter"><span id="country-label">Страны</span><button class="country-trigger" id="country-trigger" type="button" aria-labelledby="country-label country-trigger" aria-haspopup="listbox" aria-controls="country-options" aria-expanded="false">Все</button><input id="filter-country" type="hidden" data-case-filter="countries" value=""><div class="country-panel" id="country-panel" hidden><label for="country-search">Поиск страны</label><input id="country-search" type="search" placeholder="Начните вводить название" autocomplete="off"><div class="country-options" id="country-options" role="listbox" aria-label="Страны"></div></div></div>
-            <label class="case-filter" for="filter-company"><span>Название организации</span><select id="filter-company" data-case-filter="companies"><option value="">Все</option></select></label>
+            <div class="case-filter company-filter"><span id="company-label">Название организации</span><button class="country-trigger" id="company-trigger" type="button" aria-labelledby="company-label company-trigger" aria-haspopup="listbox" aria-controls="company-options" aria-expanded="false">Все</button><input id="filter-company" type="hidden" data-case-filter="companies" value=""><div class="country-panel" id="company-panel" hidden><label for="company-search">Поиск организации</label><input id="company-search" type="search" placeholder="Начните вводить название" autocomplete="off"><div class="country-options" id="company-options" role="listbox" aria-label="Название организации"></div></div></div>
             <label class="case-filter" for="filter-block"><span>Блоки организации</span><select id="filter-block" data-case-filter="blocks" disabled><option value="">Все</option></select></label>
             <label class="case-filter" for="filter-application"><span>Область применения</span><select id="filter-application" data-case-filter="applications"><option value="">Все</option></select></label>
             <label class="case-filter" for="filter-action"><span>Что делает</span><select id="filter-action" data-case-filter="actions"><option value="">Все</option></select></label>
@@ -50,3 +50,5 @@
   </main>
 </body>
 </html>
+
+
