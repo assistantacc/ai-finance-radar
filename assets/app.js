@@ -41,7 +41,7 @@
     }
   };
 
-  const setupCountryFilter = update => {
+  const setupCountryFilter = (update, onChange = () => {}) => {
     const hidden = byId('filter-country');
     const trigger = byId('country-trigger');
     const panel = byId('country-panel');
@@ -87,6 +87,7 @@
           button.addEventListener('click',() => {
             hidden.value = country === 'Все' ? '' : country;
             trigger.textContent = country;
+            onChange();
             close(true);
             update();
           });
@@ -122,14 +123,99 @@
     return sync;
   };
 
+  const setupCompanyFilter = update => {
+    const hidden = byId('filter-company');
+    const trigger = byId('company-trigger');
+    const panel = byId('company-panel');
+    const search = byId('company-search');
+    const options = byId('company-options');
+    const country = byId('filter-country');
+    const allCompanies = [...new Set(data.cases.flatMap(item => item.companies || []))]
+      .sort((a,b) => a.localeCompare(b, 'ru-RU'));
+    document.body.append(panel);
+    const position = () => {
+      if (panel.hidden) return;
+      const rect = trigger.getBoundingClientRect();
+      const width = Math.min(360, window.innerWidth - 24);
+      panel.style.width = `${width}px`;
+      panel.style.left = `${Math.max(12, Math.min(rect.left, window.innerWidth - width - 12))}px`;
+      const height = panel.offsetHeight;
+      panel.style.top = `${window.innerHeight - rect.bottom >= Math.min(280,height)
+        ? rect.bottom + 6 : Math.max(12, rect.top - height - 6)}px`;
+    };
+    const close = (focusTrigger = false) => {
+      panel.hidden = true;
+      trigger.setAttribute('aria-expanded','false');
+      if (focusTrigger) trigger.focus();
+    };
+    const companiesForCountry = () => {
+      const matchingCases = data.cases.filter(item => !country.value || item.countries.includes(country.value));
+      return [...new Set(matchingCases.flatMap(item => item.companies || []))]
+        .sort((a,b) => a.localeCompare(b, 'ru-RU'));
+    };
+    const render = () => {
+      const eligible = companiesForCountry();
+      const query = normalize(search.value.trim());
+      const matches = eligible.filter(company => normalize(company).includes(query));
+      options.replaceChildren();
+      const group = document.createElement('div');
+      group.className = 'country-group';
+      group.setAttribute('role','group');
+      group.setAttribute('aria-label','Есть кейсы');
+      group.append(text('div','Есть кейсы','country-group-label'));
+      const values = query ? matches : ['Все',...matches];
+      for (const company of values) {
+        const button = text('button',company,'country-option');
+        button.type = 'button';
+        button.setAttribute('role','option');
+        button.setAttribute('aria-selected',String(hidden.value === company || (!hidden.value && company === 'Все')));
+        button.addEventListener('click',() => {
+          hidden.value = company === 'Все' ? '' : company;
+          trigger.textContent = company;
+          close(true);
+          update();
+        });
+        group.append(button);
+      }
+      if (values.length) options.append(group);
+      if (!matches.length) options.append(text('p','Организация не найдена','country-no-results'));
+      position();
+    };
+    const sync = () => {
+      const eligible = companiesForCountry();
+      if (hidden.value && !eligible.includes(hidden.value)) hidden.value = '';
+      trigger.textContent = hidden.value || 'Все';
+      render();
+    };
+    trigger.addEventListener('click',() => {
+      if (!panel.hidden) {close();return;}
+      panel.hidden = false;
+      trigger.setAttribute('aria-expanded','true');
+      search.value = '';
+      render();
+      position();
+      search.focus();
+    });
+    search.addEventListener('input',render);
+    search.addEventListener('keydown',event => {
+      if (event.key === 'Escape') {event.preventDefault(); close(true);}
+      if (event.key === 'ArrowDown') {event.preventDefault(); options.querySelector('.country-option')?.focus();}
+      if (event.key === 'Enter') {event.preventDefault(); options.querySelector('.country-option')?.click();}
+    });
+    panel.addEventListener('keydown',event => {if (event.key === 'Escape') {event.preventDefault();close(true);}});
+    document.addEventListener('click',event => {
+      if (!panel.hidden && !panel.contains(event.target) && !trigger.contains(event.target)) close();
+    });
+    window.addEventListener('resize',position);
+    document.addEventListener('scroll',position,true);
+    return sync;
+  };
+
   if (byId('case-filters')) {
     const organisation = byId('filter-organisation');
     const block = byId('filter-block');
     appendAvailabilityOptions(organisation, data.organisations,
       new Set(data.cases.flatMap(item => item.organisation)));
-    const companies = [...new Set(data.cases.flatMap(item => item.companies || []))]
-      .sort((a,b) => a.localeCompare(b, 'ru-RU'));
-    appendAvailabilityOptions(byId('filter-company'), companies, new Set(companies));
     const syncBlocks = () => {
       const current = block.value;
       const available = organisation.value ? data.blocksByOrganisation[organisation.value] : [];
@@ -199,7 +285,10 @@
       byId('filter-empty').hidden = visible !== 0;
       byId('filter-reset').hidden = !selected.length && !terms.length && sort.value === 'newest';
     };
-    const syncCountry = setupCountryFilter(update);
+    const syncCompanies = setupCompanyFilter(update);
+    const syncCountry = setupCountryFilter(update, syncCompanies);
+    syncCompanies();
+    syncCountry();
     form.addEventListener('change', event => {
       if (event.target === organisation) syncBlocks();
       update();
@@ -211,6 +300,7 @@
         byId('filter-country').value = '';
         syncBlocks();
         syncCountry();
+        syncCompanies();
         update();
       },0);
     });
